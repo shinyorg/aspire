@@ -45,11 +45,11 @@ var orleans = builder.AddOrleans("cluster")
     .WithReminders(db)
     .WithDatabaseSetup(db); // <-- creates all Orleans tables automatically
 
-builder.AddProject<Projects.MySilo>("silo")
+builder.AddDotnetProject("silo", "../MySilo/MySilo.csproj")
     .WithReference(orleans)
     .WaitFor(db);
 
-builder.AddProject<Projects.MyApi>("api")
+builder.AddDotnetProject("api", "../MyApi/MyApi.csproj")
     .WithReference(orleans.AsClient())
     .WaitFor(db);
 
@@ -392,7 +392,7 @@ it, and both wait for the tunnel to actually open before the resource that needs
 ```csharp
 var builder = DistributedApplication.CreateBuilder(args);
 
-var api = builder.AddProject<Projects.Api>("api");
+var api = builder.AddDotnetProject("api", "../Api/Api.csproj");
 
 // A public HTTPS address, no account, nothing installed.
 api.WithQuickTunnel();
@@ -406,7 +406,7 @@ hand it out — an OAuth redirect URI, a webhook registration, a QR code:
 ```csharp
 var tunnel = builder.AddQuickTunnel("public");
 
-builder.AddProject<Projects.Api>("api")
+builder.AddDotnetProject("api", "../Api/Api.csproj")
     .WithTunnel(tunnel)
     .WithTunnelUrl("PUBLIC_URL", tunnel);
 ```
@@ -520,7 +520,7 @@ var db = builder
         $"Host={f.Host};Port={f.Port};Database=app;Username=app;Password={password}"
     ));
 
-builder.AddProject<Projects.Api>("api").WithReference(db);
+builder.AddDotnetProject("api", "../Api/Api.csproj").WithReference(db);
 ```
 
 The AppHost opens a local port that SSH carries to the far side, and the app model treats it as an
@@ -556,8 +556,8 @@ api.WithTunnel(tunnel);
 
 ## Requirements
 
-- .NET 10
-- .NET Aspire 13.1+
-- Microsoft Orleans 10.0+ (for Orleans packages only)
-- Shiny.Net.HttpServer 1.0.0-beta.11+ (for tunnel packages only)
+- .NET 11
+- .NET Aspire 17.0+
+- Microsoft Orleans 10.4+ (for Orleans packages only)
+- Shiny.Net.HttpServer 3.3+ (for tunnel packages only)
 - Docker (for the Gluetun, Cloudflare and ngrok packages only)

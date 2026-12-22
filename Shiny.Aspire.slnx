@@ -7,16 +7,15 @@
     <Project Path="samples/Sample.Silo/Sample.Silo.csproj" />
   </Folder>
   <Folder Name="/Solution/">
-    <File Path=".github\workflows\build.yml" />
+    <File Path=".github\workflows\ci.yml" />
+    <File Path=".github\workflows\release.yml" />
     <File Path=".github\workflows\sync-skills.yml" />
     <File Path="build.slnf" />
     <File Path="Directory.Build.props" />
-    <File Path="Directory.build.targets" />
     <File Path="Directory.Packages.props" />
     <File Path="nuget.txt" />
     <File Path="README.md" />
-    <File Path="skills\shiny-aspire\SKILL.md" />
-    <File Path="version.json" />
+    <File Path="skills\shiny-aspire-orleans\SKILL.md" />
   </Folder>
   <Project Path="src/Shiny.Aspire.Orleans.Client/Shiny.Aspire.Orleans.Client.csproj" />
   <Project Path="src/Shiny.Aspire.Orleans.Hosting/Shiny.Aspire.Orleans.Hosting.csproj" />

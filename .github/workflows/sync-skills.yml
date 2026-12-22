@@ -1,11 +1,9 @@
 name: Sync Skills
 
+# Skills only reach shinyorg/skills with a release: release.yml calls this once the packages are on NuGet, so the
+# published skills always describe a shipped version. Run it by hand to re-sync.
 on:
-  push:
-    branches:
-      - main
-    paths:
-      - 'skills/**'
+  workflow_call:
   workflow_dispatch:
 
 jobs:

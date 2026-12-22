@@ -20,13 +20,13 @@ var orleans = builder.AddOrleans("cluster")
     .WithDatabaseSetup(db);
 
 // --- Silo (full server with dashboard) ---
-var silo = builder.AddProject<Projects.Sample_Silo>("silo")
+var silo = builder.AddDotnetProject("silo", "../Sample.Silo/Sample.Silo.csproj")
     .WithReference(orleans)
     .WithHttpsEndpoint(port: 8080, name: "dashboard")
     .WaitFor(db);
 
 // --- API (client) ---
-var api = builder.AddProject<Projects.Sample_Api>("api")
+var api = builder.AddDotnetProject("api", "../Sample.Api/Sample.Api.csproj")
     .WithReference(orleans.AsClient())
     .WaitFor(silo);
 
